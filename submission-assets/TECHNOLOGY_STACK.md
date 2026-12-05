@@ -8,3 +8,4 @@
 - **Testing/build:** Node test runner, tsx, TypeScript, Vite production build
 - **Data:** original synthetic incident scenarios and separated calibration/held-out benchmark cases
 - **Not used:** paid APIs, credentials, external vector database, GPU, VRAM, production actuators
+- **Model license note:** the upstream Typeform model card reports the license as unknown; weights are not included in this repository and attribution is retained for release review.

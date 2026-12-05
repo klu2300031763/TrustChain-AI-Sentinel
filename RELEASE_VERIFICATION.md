@@ -27,7 +27,7 @@ The lockfile dry-run completed and listed the expected locked package set. A rea
 
 ## Release contents/exclusions
 
-Tracked source, lockfile, synthetic artifacts, model documentation, benchmark outputs, screenshots, diagrams, and submission materials are included. `.gitignore` excludes `node_modules/`, `dist/`, `.env*`, `data/`, SQLite files, caches, and build output. Registration email/ID, credentials, private databases, and model caches are not included.
+Tracked source, lockfile, synthetic artifacts, model documentation, benchmark outputs, screenshots, diagrams, and submission materials are included. `.gitignore` excludes `node_modules/`, `dist/`, `.env*`, `data/`, SQLite files, caches, and build output. Registration email/ID, credentials, private databases, and model caches are not included. The upstream Typeform model card reports an unknown license; model weights are not redistributed and this remains a release-review item.
 
 ## Submission readiness
 
