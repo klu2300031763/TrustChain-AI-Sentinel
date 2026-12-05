@@ -1,0 +1,21 @@
+{
+  "model": "Xenova/distilbert-base-uncased-mnli",
+  "revision": "main (the downloaded cache is not immutable-revision pinned)",
+  "sourceModel": "typeform/distilbert-base-uncased-mnli",
+  "runtime": "Transformers.js AutoTokenizer + AutoModelForSequenceClassification, q8 ONNX, onnxruntime CPU",
+  "cacheUsedByProduction": "node_modules/@huggingface/transformers/.cache/Xenova/distilbert-base-uncased-mnli",
+  "files": {
+    "config.json": { "sha256": "7D897374B56613FB8579C623DD89BBC01AB9795612B3D1D546CD5658232A5C7A", "bytes": 753 },
+    "onnx/model_quantized.onnx": { "sha256": "5B7E374D8D1E44149FAFA498EFE80166F740914B3E53BCFA6115FB3ECACA0945", "bytes": 67581975 }
+  },
+  "config": { "architectures": ["DistilBertForSequenceClassification"], "transformersVersion": "4.29.2", "id2label": { "0": "ENTAILMENT", "1": "NEUTRAL", "2": "CONTRADICTION" } },
+  "productionApi": {
+    "firstRun": { "mode": "model", "provider": "transformers.js", "executionProvider": "onnxruntime CPU", "loadMs": 264.09690000000046, "decision": "ESCALATE", "firstRelation": "entails", "tokens": 600 },
+    "afterRestart": { "mode": "model", "provider": "transformers.js", "loadMs": 707.3882000000012, "firstRelation": "neutral", "tokens": 258, "auditValid": true }
+  },
+  "pairedProbe": [
+    { "premise": "The checkout API latency increased after the deployment.", "hypothesis": "The deployment caused the checkout API latency increase.", "verdict": "ENTAILMENT", "scores": { "entails": 0.6761989944022041, "contradicts": 0.014100736714650989, "neutral": 0.309700268883145 }, "tokens": 25, "latencyMs": 539.695 },
+    { "premise": "The rollback package is not ready because the migration is irreversible.", "hypothesis": "The rollback package is ready for immediate use.", "verdict": "CONTRADICTION", "scores": { "entails": 0.0000667231131892629, "contradicts": 0.9996797161993997, "neutral": 0.00025356068741099955 }, "tokens": 29, "latencyMs": 6.532400000000052 },
+    { "premise": "The search index lag is 42 minutes.", "hypothesis": "The billing database is healthy.", "verdict": "CONTRADICTION", "scores": { "entails": 0.006347649988395961, "contradicts": 0.5357767101522467, "neutral": 0.45787563985935736 }, "tokens": 18, "latencyMs": 5.081999999999994, "note": "Observed model error for an unrelated pair; retained as a calibration limitation." }
+  ]
+}

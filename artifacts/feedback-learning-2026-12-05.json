@@ -1,0 +1,10 @@
+{
+  "mode": "deterministic-fallback",
+  "sequence": [
+    { "step": 1, "event": "initial analysis", "decision": "REJECT", "probability": 0.475082, "uncertainty": 0.43792000000000003 },
+    { "step": 2, "event": "verified successful outcome for selected candidate", "candidate": "escalate", "sourceEvidence": "synthetic-apm", "reliabilityUpdate": { "escalate": { "successes": 1, "failures": 0 }, "source:synthetic-apm": { "successes": 2, "failures": 0 } } },
+    { "step": 3, "event": "repeat analysis after feedback", "decision": "REJECT", "probability": 0.4813115, "uncertainty": 0.48094000000000003 }
+  ],
+  "difference": { "probabilityDelta": 0.006229499999999999, "uncertaintyDelta": 0.043019999999999945 },
+  "note": "This is a measured heuristic confidence change, not a calibrated probability or causal effect estimate. The original trace remains immutable."
+}

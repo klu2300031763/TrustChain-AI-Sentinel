@@ -1,0 +1,34 @@
+{
+  "name": "trustchain-ai-sentinel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:web": "vite build src/web --outDir ../../dist/web --emptyOutDir",
+    "dev": "tsx src/server.ts",
+    "dev:web": "vite src/web",
+    "start": "node dist/server.js",
+    "test": "node --test --import tsx src/core/engine.test.ts",
+    "benchmark": "node --import tsx src/benchmark.ts",
+    "check": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "@fastify/cors": "^11.0.1",
+    "fastify": "^5.2.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "reactflow": "^11.11.4",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}
