@@ -14,7 +14,7 @@ npm.cmd run build:web
 npm.cmd audit --omit=dev --audit-level=high
 ```
 
-The lockfile dry-run completed and listed the expected locked package set. A real `npm.cmd ci --ignore-scripts` was attempted but Windows returned `EPERM` while unlinking a locked native Rollup/esbuild binary; after the process lock was released, `npm.cmd install --ignore-scripts` restored the installation. Type checking, production TypeScript compilation, Vite build, default tests (8 passed, 1 opt-in skip), and model-enabled tests (9 passed) then succeeded. The audit reported four high-severity transitive/direct advisories; details and mitigations are in [`submission-assets/SECURITY_REVIEW.md`](./submission-assets/SECURITY_REVIEW.md). No forced upgrade was applied.
+The lockfile dry-run completed and listed the expected locked package set. A first Windows install encountered `EPERM` while a project Vite process held a native Rollup/esbuild binary. The project-specific Node processes were stopped safely, then a clean `npm.cmd ci --ignore-scripts` completed successfully (`228 packages added`, `229 audited`). Type checking, production TypeScript compilation, Vite build, default tests (8 passed, 1 opt-in skip), and model-enabled tests (9 passed) then succeeded. The audit reported four high-severity transitive/direct advisories; details and mitigations are in [`submission-assets/SECURITY_REVIEW.md`](./submission-assets/SECURITY_REVIEW.md). No forced upgrade was applied.
 
 ## Application verification
 
