@@ -3,6 +3,7 @@ import { analyze, modelDiagnostics, revision } from './nli.ts';
 import { AuditLedger } from './audit.ts';
 import { candidates, type AnalysisTrace, type Incident, type GraphNode, type GraphEdge, type PolicyCheck, type NliResult } from './types.ts';
 import { PersistentStore } from './store.ts';
+import { assessContradiction } from './contradiction.ts';
 
 export class DecisionEngine {
   readonly ledger = new AuditLedger();
@@ -30,7 +31,9 @@ export class DecisionEngine {
     for (let left = 0; left < evidence.length; left += 1) for (let right = left + 1; right < evidence.length; right += 1) {
       const first = evidence[left]; const second = evidence[right];
       if (first.service !== second.service || first.tenant !== second.tenant || Math.abs(Date.parse(first.observedAt) - Date.parse(second.observedAt)) > 2 * 60 * 60 * 1000) continue;
-      relations.push(await analyze(`${first.id}::${second.id}`, first.text, second.text));
+      const pair = await analyze(`${first.id}::${second.id}`, first.text, second.text);
+      const assessment = assessContradiction(first, second, pair);
+      relations.push({ ...pair, verdict: assessment.classification === 'confirmed' ? 'contradicts' : assessment.classification === 'supporting' ? 'entails' : 'neutral', relationKind: assessment.classification, relevance: assessment.relevance, explanation: assessment.reason });
     }
     const byCandidate = candidates.map((candidate) => {
       const rows = relations.filter((row) => row.hypothesis.startsWith(candidate.action));
@@ -52,9 +55,11 @@ export class DecisionEngine {
       { id: 'policy-commander', label: 'Incident commander review', status: commander ? 'pass' : incident.severity === 1 ? 'unknown' : 'pass', reason: commander ? 'A verified review record is present.' : incident.severity === 1 ? 'Severity 1 requires human review.' : 'Not required for this severity.' },
       { id: 'policy-action-authorized', label: 'Requested action is authorized', status: explicitReject ? 'fail' : 'pass', reason: explicitReject ? 'Evidence says the incident is resolved or the requested change is prohibited.' : 'No explicit authorization violation was found.' }
     ];
-    const missing = policy.filter((item) => item.status === 'unknown').map((item) => item.label);
+    const requiredPolicyIds = winner.candidate.id === 'rollback' ? ['policy-rollback-ready', 'policy-tenant-telemetry'] : winner.candidate.id === 'investigate' ? ['policy-tenant-telemetry'] : ['policy-commander'];
+    const missing = policy.filter((item) => requiredPolicyIds.includes(item.id) && item.status === 'unknown').map((item) => item.label);
     const blocked = winner.candidate.id === 'rollback' && !rollbackReady;
-    const decision = explicitReject ? 'REJECT' : blocked || missing.length > 1 || second.score - winner.score > -0.1 ? 'ESCALATE' : winner.candidate.id === 'investigate' ? 'APPROVE' : 'REJECT';
+    const confirmedConflicts = relations.filter((row) => row.relationKind === 'confirmed').length;
+    const decision = explicitReject ? 'REJECT' : blocked || missing.length > 0 || confirmedConflicts > 0 || winner.score - second.score < 0.03 ? 'ESCALATE' : winner.candidate.id === 'investigate' ? 'APPROVE' : 'REJECT';
     const probability = Math.max(0.05, Math.min(0.95, 0.5 + winner.score * 0.15));
     const uncertainty = Math.min(0.95, 0.25 + missing.length * 0.16 + Math.max(0, 0.2 - Math.abs(winner.score - second.score)));
     const graphNodes: GraphNode[] = [
@@ -65,15 +70,15 @@ export class DecisionEngine {
       ...missing.map((item) => ({ id: `missing-${item}`, type: 'missing', label: item, status: 'missing' }))
     ];
     const graphEdges: GraphEdge[] = [];
-    for (const row of relations) if (row.verdict !== 'neutral') {
+    for (const row of relations) if (row.verdict !== 'neutral' || row.relationKind === 'possible') {
       const pair = row.premiseId.split('::');
       const target = pair.length === 2 ? pair[1] : candidates.find((item) => row.hypothesis.startsWith(item.action))?.id ?? 'decision';
-      graphEdges.push({ id: `${row.premiseId}-${row.hypothesis.slice(0, 10)}`, source: pair[0], target, type: row.verdict === 'entails' ? 'supports' : 'conflicts', weight: Math.max(row.scores.entails, row.scores.contradicts) });
+      graphEdges.push({ id: `${row.premiseId}-${row.hypothesis.slice(0, 10)}`, source: pair[0], target, type: row.relationKind === 'possible' ? 'possible-conflict' : row.verdict === 'entails' ? 'supports' : 'conflicts', weight: Math.max(row.scores.entails, row.scores.contradicts), label: row.explanation });
     }
     for (const check of policy) graphEdges.push({ id: `${check.id}-decision`, source: check.id, target: 'decision', type: 'evaluated-against', label: check.status });
     const id = randomUUID();
     const diagnostics = modelDiagnostics();
-    const trace: AnalysisTrace = { id, incidentId: incident.id, createdAt: new Date().toISOString(), model: { provider: relations[0]?.provider ?? 'none', revision, mode: relations.some((row) => row.provider === 'transformers.js') ? 'model' : 'fallback', loadMs: diagnostics.loadMs, executionProvider: diagnostics.executionProvider, error: diagnostics.error }, recommendation: { decision, candidateId: winner.candidate.id, label: winner.candidate.label, probability, uncertainty, margin: winner.score - second.score, factors: { support: winner.support, conflict: winner.conflict, coverage: winner.coverage, missing: missing.length } }, evidence, relations, policy, missing, graph: { nodes: graphNodes, edges: graphEdges }, telemetry: { latencyMs: performance.now() - start, modelLatencyMs: relations.reduce((sum, row) => sum + row.latencyMs, 0), tokens: relations.reduce((sum, row) => sum + row.tokens, 0), pairs: relations.length }, auditHead: '', status: missing.length || traceModelDegraded(relations) ? 'review-required' : 'ready' };
+    const trace: AnalysisTrace = { id, incidentId: incident.id, createdAt: new Date().toISOString(), model: { provider: relations[0]?.provider ?? 'none', revision, mode: relations.some((row) => row.provider === 'transformers.js') ? 'model' : 'fallback', loadMs: diagnostics.loadMs, executionProvider: diagnostics.executionProvider, error: diagnostics.error }, recommendation: { decision, candidateId: winner.candidate.id, label: decision === 'REJECT' ? 'Policy rejection' : winner.candidate.label, probability, uncertainty, margin: winner.score - second.score, factors: { support: winner.support, conflict: winner.conflict, coverage: winner.coverage, missing: missing.length } }, evidence, relations, policy, missing, graph: { nodes: graphNodes, edges: graphEdges }, telemetry: { latencyMs: performance.now() - start, modelLatencyMs: relations.reduce((sum, row) => sum + row.latencyMs, 0), tokens: relations.reduce((sum, row) => sum + row.tokens, 0), pairs: relations.length }, auditHead: '', status: decision === 'ESCALATE' || missing.length || traceModelDegraded(relations) ? 'review-required' : 'ready' };
     const event = this.ledger.append('analysis.created', { traceId: id, incidentId: incident.id, omitEvidenceId, recommendation: trace.recommendation });
     trace.auditHead = event.hash; this.traces.set(id, trace); this.store.saveTrace(trace); this.store.saveAudit(this.ledger.all()); return trace;
   }

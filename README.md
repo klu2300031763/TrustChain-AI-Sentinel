@@ -1,6 +1,23 @@
 # TrustChain AI: Sentinel
 
-Local CPU-first prototype for SNH-AI-05: a self-auditing enterprise IT incident decision engine.
+Local CPU-first self-auditing AI decision engine for SNH-AI-05 enterprise IT incident management.
+
+```text
+Incident evidence → paired NLI → hybrid contradiction verifier → policy gates
+       ↓                  ↓                 ↓                     ↓
+ provenance graph   confidence/uncertainty   conflicts       APPROVE/REJECT/ESCALATE
+       └──────────── SQLite + SHA-256 audit + human feedback ────────────┘
+```
+
+## Product capabilities
+
+- Genuine local Transformers.js MNLI inference with paired tokenizer and q8 ONNX CPU execution.
+- Explicit fallback mode when the model/cache is unavailable; fallback is never presented as model output.
+- Evidence graph with provenance, supporting/conflicting/possible/unrelated relations, missing evidence, and policy nodes.
+- Hybrid contradiction verification across relevance, entity/scope, time, numeric, status, negation, and NLI signals.
+- Transparent confidence/uncertainty factors, human review, counterfactual evidence removal/replacement, and decision replay.
+- Persistent SQLite traces, reliability cohorts, outcome feedback, audit checkpoints, and duplicate-outcome protection.
+- Premium responsive dashboard with model diagnostics, audit explorer, graph, review controls, and synthetic demonstrations A/B/C.
 
 ## Run locally
 
@@ -9,35 +26,36 @@ npm.cmd install
 npm.cmd run check
 npm.cmd test
 npm.cmd run build
-$env:SENTINEL_DISABLE_MODEL='1' # optional: force explicit deterministic fallback
+npm.cmd run build:web
 npm.cmd run dev
+# second terminal
+npm.cmd run dev:web
 ```
 
-Open `http://127.0.0.1:8787/api/health` to check the API. In a second terminal run `npm.cmd run dev:web` and open the Vite URL (the dashboard defaults to the API at `127.0.0.1:8787`; override with `VITE_API_BASE` if needed).
+API: `http://127.0.0.1:8787` · dashboard: `http://localhost:5173/` (or the next available Vite port).
 
-## Model mode
+Set `$env:SENTINEL_DISABLE_MODEL='1'` only to explicitly exercise deterministic fallback. The model cache is selected from `SENTINEL_MODEL_CACHE`, `%LOCALAPPDATA%\\TrustChain-AI\\models`, or the complete Transformers.js package cache. See [`MODEL_DOCUMENTATION.md`](./MODEL_DOCUMENTATION.md).
 
-The engine uses paired sequence classification with `Xenova/distilbert-base-uncased-mnli` through Transformers.js and records `transformers.js` in a trace when it succeeds. On first model-backed use, internet access is required; artifacts are cached under `%LOCALAPPDATA%\TrustChain-AI\models` (or `SENTINEL_MODEL_CACHE`). If loading fails, the trace records the error and is marked `review-required`; it does not masquerade as model-backed output. Set `SENTINEL_DISABLE_MODEL=1` to explicitly exercise the deterministic lexical fallback. No paid API or credential is required.
+## Demonstration scenarios
 
-To run the opt-in model test after the cache is available:
+- **Demo A:** Cache warm-up · safe verified action → APPROVE.
+- **Demo B:** Search indexing delay · conflicting reports → ESCALATE.
+- **Demo C:** Unauthorized production change · policy reject → REJECT.
 
-```powershell
-$env:SENTINEL_RUN_MODEL_TEST='1'
-npm.cmd test
-```
+Follow [`docs/DEMO_SCRIPT.md`](./docs/DEMO_SCRIPT.md) for the repeatable five-minute narration.
 
-## Demonstration workflow
+## Measurement
 
-1. `GET /api/incidents` lists original, clearly labeled synthetic incidents.
-2. `POST /api/incidents/:id/analyze` creates a new immutable analysis snapshot.
-3. Inspect `graph`, `relations`, `policy`, `missing`, `telemetry`, and `auditHead` in the response.
-4. `POST /api/traces/:id/replay` with `{"omitEvidenceId":"ev-4"}` runs counterfactual evidence removal.
-5. Record reviewer disposition with `/review`, then a verified post-decision outcome with `/outcome`.
-6. Inspect `/api/audit` and `/api/stats` for chain verification and adaptive reliability cohorts.
-7. Inspect `/api/model` and `/api/persistence` for model/cache diagnostics and the SQLite checkpoint.
+The fresh Phase 5 model-backed benchmark contains 12 calibration and 48 held-out cases, balanced 16/16/16. Held-out macro F1 was `1.000`; contradiction precision/recall/F1 were `0.500/1.000/0.667`; safe approval coverage was `100%`; unsafe approval rate was `0%`; model latency p50/p95 was `19.835/43.566 ms`; end-to-end latency p50/p95 was `77.437/130.827 ms`; RSS was `258.621 MiB`. These are synthetic-template measurements, not production generalization claims.
 
-All actions are advisory. No production actuator or external incident system is connected.
+Artifacts: [`benchmark-phase5-model-backed.json`](./artifacts/benchmark-phase5-model-backed.json), [`benchmark-phase5-fallback.json`](./artifacts/benchmark-phase5-fallback.json), and the preserved Phase 4 artifacts.
 
-## Honest measurement status
+## AI methodology and disclosures
 
-`npm.cmd run benchmark` executes the same production engine on 60 synthetic scenarios (12 calibration, 48 held-out) and prints class metrics, confusion matrices, contradiction metrics, measured latency, input-token counts, RSS memory, evidence-pair counts, and audit verification. The checked-in [model-backed artifact](./artifacts/benchmark-model-backed.json) was produced from the verified local ONNX cache; the [fallback artifact](./artifacts/benchmark-fallback-2026-12-05.json) is explicitly labeled and must not be interpreted as model performance.
+Model: `Xenova/distilbert-base-uncased-mnli@main`, Transformers.js, ONNX Runtime CPU, q8 weights; labels are verified from the model configuration. No training or fine-tuning is performed. Generated output tokens are not applicable because this is encoder-only classification; input tokens are measured by the tokenizer. GPU/VRAM and vector database are not used. Confidence is heuristic rather than calibrated probability. All incidents and benchmark data are original synthetic examples.
+
+Material dependencies: React, Fastify, Zod, `node:sqlite`, Transformers.js, ONNX Runtime. AI assistance was used during development and is disclosed for participant review. No secrets, credentials, private incident data, or participant identifiers belong in source control.
+
+## Official submission alignment
+
+The submission deck/report materials follow the official five-section sequence and AI checklist. See [`FINAL_PROJECT_REPORT.md`](./FINAL_PROJECT_REPORT.md), [`docs/PRESENTATION.md`](./docs/PRESENTATION.md), [`docs/AI_METRICS.md`](./docs/AI_METRICS.md), and [`docs/SUBMISSION_CHECKLIST.md`](./docs/SUBMISSION_CHECKLIST.md). Publishing, uploading, sharing, and submission remain intentionally unperformed.

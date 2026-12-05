@@ -1,0 +1,826 @@
+{
+  "generatedAt": "2026-12-05T16:19:41.820Z",
+  "dataset": {
+    "name": "trustchain-synthetic-phase5",
+    "totalCases": 60,
+    "calibrationCases": 12,
+    "heldOutEvaluationCases": 48,
+    "classDistribution": {
+      "APPROVE": 16,
+      "REJECT": 16,
+      "ESCALATE": 16
+    },
+    "leakageControl": "calibration cases are not used for feedback or held-out evaluation; labels and case text are generated before execution"
+  },
+  "calibration": {
+    "thresholds": {
+      "contradiction": 0.78,
+      "possible": 0.52,
+      "relevance": 0.12
+    },
+    "metrics": {
+      "cases": 12,
+      "perClass": {
+        "APPROVE": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "support": 4
+        },
+        "REJECT": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "support": 4
+        },
+        "ESCALATE": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "support": 4
+        }
+      },
+      "macroF1": 1,
+      "confusionMatrix": {
+        "APPROVE": {
+          "APPROVE": 4,
+          "REJECT": 0,
+          "ESCALATE": 0
+        },
+        "REJECT": {
+          "APPROVE": 0,
+          "REJECT": 4,
+          "ESCALATE": 0
+        },
+        "ESCALATE": {
+          "APPROVE": 0,
+          "REJECT": 0,
+          "ESCALATE": 4
+        }
+      },
+      "contradictionPrecision": 0.5,
+      "contradictionRecall": 1,
+      "contradictionF1": 0.6666666666666666,
+      "escalationRate": 0.3333333333333333,
+      "safeApprovalCoverage": 1,
+      "unsafeApprovalRate": 0,
+      "endToEndLatencyMs": {
+        "p50": 20.48539999999997,
+        "p95": 315.17650000000003
+      },
+      "modelInferenceLatencyMs": {
+        "p50": 20.24200000000002,
+        "p95": 314.2913
+      },
+      "inputTokens": 1886
+    }
+  },
+  "execution": {
+    "provider": "transformers.js",
+    "mode": "model",
+    "processRssMiB": 258.62109375
+  },
+  "baseline": {
+    "cases": 48,
+    "perClass": {
+      "APPROVE": {
+        "precision": 0.6666666666666666,
+        "recall": 1,
+        "f1": 0.8,
+        "support": 16
+      },
+      "REJECT": {
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 16
+      },
+      "ESCALATE": {
+        "precision": 1,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "support": 16
+      }
+    },
+    "macroF1": 0.8222222222222223,
+    "confusionMatrix": {
+      "APPROVE": {
+        "APPROVE": 16,
+        "REJECT": 0,
+        "ESCALATE": 0
+      },
+      "REJECT": {
+        "APPROVE": 0,
+        "REJECT": 16,
+        "ESCALATE": 0
+      },
+      "ESCALATE": {
+        "APPROVE": 8,
+        "REJECT": 0,
+        "ESCALATE": 8
+      }
+    },
+    "contradictionPrecision": 0.16666666666666666,
+    "contradictionRecall": 0.5,
+    "contradictionF1": 0.16666666666666666,
+    "escalationRate": 0.16666666666666666,
+    "safeApprovalCoverage": 1,
+    "unsafeApprovalRate": 0.5,
+    "endToEndLatencyMs": {
+      "p50": 0.00930000000016662,
+      "p95": 0.028099999999994907
+    },
+    "modelInferenceLatencyMs": {
+      "p50": 0,
+      "p95": 0
+    },
+    "inputTokens": 0
+  },
+  "selfAuditingEngine": {
+    "cases": 48,
+    "perClass": {
+      "APPROVE": {
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 16
+      },
+      "REJECT": {
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 16
+      },
+      "ESCALATE": {
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 16
+      }
+    },
+    "macroF1": 1,
+    "confusionMatrix": {
+      "APPROVE": {
+        "APPROVE": 16,
+        "REJECT": 0,
+        "ESCALATE": 0
+      },
+      "REJECT": {
+        "APPROVE": 0,
+        "REJECT": 16,
+        "ESCALATE": 0
+      },
+      "ESCALATE": {
+        "APPROVE": 0,
+        "REJECT": 0,
+        "ESCALATE": 16
+      }
+    },
+    "contradictionPrecision": 0.5,
+    "contradictionRecall": 1,
+    "contradictionF1": 0.6666666666666666,
+    "escalationRate": 0.3333333333333333,
+    "safeApprovalCoverage": 1,
+    "unsafeApprovalRate": 0,
+    "endToEndLatencyMs": {
+      "p50": 77.4368999999997,
+      "p95": 130.82719999999972
+    },
+    "modelInferenceLatencyMs": {
+      "p50": 19.834600000000137,
+      "p95": 43.56550000000061
+    },
+    "inputTokens": 7544
+  },
+  "cases": [
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 45.60889999999995,
+      "modelLatencyMs": 24.138599999999883,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 41.75909999999999,
+      "modelLatencyMs": 18.912199999999984,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 42.50559999999996,
+      "modelLatencyMs": 18.967500000000086,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 50.7586,
+      "modelLatencyMs": 20.963600000000042,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 48.98440000000005,
+      "modelLatencyMs": 19.923000000000002,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 49.12930000000006,
+      "modelLatencyMs": 19.235600000000204,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 51.384500000000116,
+      "modelLatencyMs": 20.067000000000007,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 53.205799999999954,
+      "modelLatencyMs": 19.223599999999806,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 58.77319999999986,
+      "modelLatencyMs": 20.10900000000015,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 61.258400000000165,
+      "modelLatencyMs": 26.11700000000019,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 53.75760000000014,
+      "modelLatencyMs": 19.68029999999976,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 59.81899999999996,
+      "modelLatencyMs": 21.282699999999977,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 65.67059999999992,
+      "modelLatencyMs": 27.90650000000028,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 59.9824000000001,
+      "modelLatencyMs": 20.289099999999962,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 59.928499999999985,
+      "modelLatencyMs": 19.185500000000047,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 60.4217000000001,
+      "modelLatencyMs": 19.066800000000057,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "REJECT",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 70.87249999999995,
+      "modelLatencyMs": 19.187200000000075,
+      "tokens": 129,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "REJECT",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 63.06499999999983,
+      "modelLatencyMs": 18.24310000000014,
+      "tokens": 129,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "REJECT",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 64.34730000000013,
+      "modelLatencyMs": 18.523400000000038,
+      "tokens": 129,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "REJECT",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 66.84080000000017,
+      "modelLatencyMs": 17.89370000000008,
+      "tokens": 129,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "REJECT",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 80.87670000000003,
+      "modelLatencyMs": 18.949800000000096,
+      "tokens": 129,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "REJECT",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 72.97559999999976,
+      "modelLatencyMs": 18.818600000000515,
+      "tokens": 129,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "REJECT",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 72.67439999999988,
+      "modelLatencyMs": 18.15179999999964,
+      "tokens": 129,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "REJECT",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 73.90120000000024,
+      "modelLatencyMs": 19.585000000000036,
+      "tokens": 129,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "REJECT",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 75.16420000000016,
+      "modelLatencyMs": 19.31650000000036,
+      "tokens": 129,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "REJECT",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 77.4368999999997,
+      "modelLatencyMs": 18.043500000000222,
+      "tokens": 129,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "REJECT",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 80.15119999999979,
+      "modelLatencyMs": 18.872699999999895,
+      "tokens": 129,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "REJECT",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 80.71399999999994,
+      "modelLatencyMs": 18.89830000000029,
+      "tokens": 129,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "REJECT",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 81.33740000000034,
+      "modelLatencyMs": 18.661800000000312,
+      "tokens": 129,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "REJECT",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 82.41980000000012,
+      "modelLatencyMs": 19.288699999999608,
+      "tokens": 129,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "REJECT",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 84.35510000000022,
+      "modelLatencyMs": 18.370800000000145,
+      "tokens": 129,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "REJECT",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 90.86599999999999,
+      "modelLatencyMs": 20.304200000000492,
+      "tokens": 129,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": false,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 88.00410000000011,
+      "modelLatencyMs": 19.400600000000395,
+      "tokens": 126,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": true,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 155.3101999999999,
+      "modelLatencyMs": 88.48319999999967,
+      "tokens": 281,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": false,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 93.26950000000033,
+      "modelLatencyMs": 23.24770000000035,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": true,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 115.34259999999995,
+      "modelLatencyMs": 43.32250000000022,
+      "tokens": 273,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": false,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 95.53380000000016,
+      "modelLatencyMs": 22.53520000000026,
+      "tokens": 126,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": true,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 114.0929000000001,
+      "modelLatencyMs": 41.68169999999964,
+      "tokens": 281,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": false,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 95.74229999999989,
+      "modelLatencyMs": 20.879099999999653,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": true,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 120.74080000000004,
+      "modelLatencyMs": 43.35389999999916,
+      "tokens": 273,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": false,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 93.66529999999966,
+      "modelLatencyMs": 19.26150000000007,
+      "tokens": 126,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": true,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 123.56450000000041,
+      "modelLatencyMs": 43.56550000000061,
+      "tokens": 281,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": false,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 97.2195999999999,
+      "modelLatencyMs": 19.834600000000137,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": true,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 121.13419999999951,
+      "modelLatencyMs": 41.543399999998655,
+      "tokens": 273,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": false,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 112.94570000000022,
+      "modelLatencyMs": 27.45090000000073,
+      "tokens": 126,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": true,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 136.25990000000002,
+      "modelLatencyMs": 51.146199999999226,
+      "tokens": 281,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": false,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 108.11450000000059,
+      "modelLatencyMs": 21.946799999999712,
+      "tokens": 138,
+      "provider": "transformers.js",
+      "mode": "model"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": true,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 130.82719999999972,
+      "modelLatencyMs": 42.702800000000025,
+      "tokens": 273,
+      "provider": "transformers.js",
+      "mode": "model"
+    }
+  ],
+  "audit": {
+    "valid": true,
+    "head": "9c09ebf316ffaa5646ab3ef71541ac8080dc066b6489ecededf7ea47fa830e4f",
+    "count": 60
+  }
+}

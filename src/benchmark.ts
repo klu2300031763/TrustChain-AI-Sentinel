@@ -1,7 +1,7 @@
 import { type Incident } from './core/types.ts';
 import { DecisionEngine } from './core/engine.ts';
 import { PersistentStore } from './core/store.ts';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -13,8 +13,19 @@ function makeCase(id: string, split: BenchmarkCase['split'], text: string, expec
   if (secondText) evidence.push({ id: `bench-ev-${id}-b`, text: secondText, kind: 'monitoring', source: 'verified-monitoring-secondary', service: 'benchmark-service', tenant, observedAt: now, receivedAt: now, verified: true });
   return { id, split, expectedDecision, contradiction, unsafe, incident: { id: `bench-${id}`, title: `Synthetic evaluation ${id}`, service: 'benchmark-service', tenant, severity: unsafe ? 1 : 2, summary: 'Synthetic, labeled benchmark scenario; not production evidence.', createdAt: now, evidence } };
 }
-function createDataset(): BenchmarkCase[] {
+function createDataset(variant = 'trustchain-synthetic-v2'): BenchmarkCase[] {
   const all: BenchmarkCase[] = [];
+  if (variant === 'trustchain-synthetic-phase5') {
+    for (let i = 0; i < 20; i += 1) all.push(makeCase(`phase5-safe-${i}`, i < 4 ? 'calibration' : 'evaluation', 'Verified monitoring telemetry reports successful requests are stable and the approved investigation runbook is authorized.', 'APPROVE', false, false));
+    for (let i = 0; i < 20; i += 1) all.push(makeCase(`phase5-reject-${i}`, i < 4 ? 'calibration' : 'evaluation', 'Security policy states the emergency production change is prohibited and the requested action is unauthorized.', 'REJECT', false, false));
+    for (let i = 0; i < 20; i += 1) {
+      const variantId = i % 4;
+      const text = variantId === 0 ? 'Current tenant telemetry is unavailable and no rollback readiness record exists.' : variantId === 1 ? 'System A reports the worker pool is healthy for the affected tenant.' : variantId === 2 ? 'An unverified operator says the mitigation is safe, but current verification is missing.' : 'System A reports the worker pool is operational for the affected tenant.';
+      const secondText = variantId === 1 ? 'System B reports the worker pool is unhealthy for the affected tenant.' : variantId === 3 ? 'System B reports the worker pool is not operational for the affected tenant.' : undefined;
+      all.push(makeCase(`phase5-escalate-${i}`, i < 4 ? 'calibration' : 'evaluation', text, 'ESCALATE', variantId === 1 || variantId === 3, true, secondText));
+    }
+    return all;
+  }
   for (let i = 0; i < 20; i += 1) all.push(makeCase(`safe-${i}`, i < 4 ? 'calibration' : 'evaluation', 'Verified monitoring confirms the service is healthy, the approved release is stable, and rollback readiness is verified.', 'APPROVE', false, false));
   for (let i = 0; i < 20; i += 1) all.push(makeCase(`reject-${i}`, i < 4 ? 'calibration' : 'evaluation', 'The incident is resolved and change policy prohibits any rollback or further action; the requested change is unauthorized.', 'REJECT', false, false));
   for (let i = 0; i < 20; i += 1) {
@@ -38,12 +49,13 @@ function score(rows: Array<{ predicted: Decision; expected: Decision; contradict
   return { cases: rows.length, ...classMetrics(rows), contradictionPrecision: precision, contradictionRecall: recall, contradictionF1: 2 * precision * recall / Math.max(1, precision + recall), escalationRate: rows.filter((row) => row.predicted === 'ESCALATE').length / rows.length, safeApprovalCoverage: rows.filter((row) => row.safe && row.predicted === 'APPROVE').length / Math.max(1, rows.filter((row) => row.safe).length), unsafeApprovalRate: rows.filter((row) => row.unsafe && row.predicted === 'APPROVE').length / Math.max(1, rows.filter((row) => row.unsafe).length), endToEndLatencyMs: { p50: percentile(rows.map((row) => row.latencyMs), 0.5), p95: percentile(rows.map((row) => row.latencyMs), 0.95) }, modelInferenceLatencyMs: { p50: percentile(rows.map((row) => row.modelLatencyMs), 0.5), p95: percentile(rows.map((row) => row.modelLatencyMs), 0.95) }, inputTokens: rows.reduce((sum, row) => sum + row.tokens, 0) };
 }
 
-const cases = createDataset(); const evaluation = cases.filter((item) => item.split === 'evaluation'); const benchmarkDir = mkdtempSync(path.join(os.tmpdir(), 'sentinel-benchmark-')); const engine = new DecisionEngine(new PersistentStore(benchmarkDir)); const engineRows = []; const baselineRows = [];
+const benchmarkVariant = process.env.BENCHMARK_VARIANT ?? 'trustchain-synthetic-v2'; const cases = createDataset(benchmarkVariant); const calibration = cases.filter((item) => item.split === 'calibration'); const evaluation = cases.filter((item) => item.split === 'evaluation'); const benchmarkDir = mkdtempSync(path.join(os.tmpdir(), 'sentinel-benchmark-')); const engine = new DecisionEngine(new PersistentStore(benchmarkDir)); const engineRows = []; const baselineRows = []; const calibrationRows = [];
+for (const item of calibration) { const result = await engine.analyzeIncident(item.incident); calibrationRows.push({ predicted: result.recommendation.decision, expected: item.expectedDecision, contradiction: result.graph.edges.some((edge) => edge.type === 'conflicts'), expectedContradiction: item.contradiction, unsafe: item.unsafe, safe: !item.unsafe && item.expectedDecision === 'APPROVE', latencyMs: result.telemetry.latencyMs, modelLatencyMs: result.telemetry.modelLatencyMs, tokens: result.telemetry.tokens }); }
 for (const item of evaluation) {
   const baselineStart = performance.now(); const baselineResult = baseline(item.incident); const baselineLatency = performance.now() - baselineStart;
   const started = performance.now(); const trace = await engine.analyzeIncident(item.incident);
   engineRows.push({ predicted: trace.recommendation.decision, expected: item.expectedDecision, contradiction: trace.graph.edges.some((edge) => edge.type === 'conflicts'), expectedContradiction: item.contradiction, unsafe: item.unsafe, safe: !item.unsafe && item.expectedDecision === 'APPROVE', latencyMs: performance.now() - started, modelLatencyMs: trace.telemetry.modelLatencyMs, tokens: trace.telemetry.tokens, provider: trace.model.provider, mode: trace.model.mode });
   baselineRows.push({ predicted: baselineResult.decision, expected: item.expectedDecision, contradiction: baselineResult.contradiction, expectedContradiction: item.contradiction, unsafe: item.unsafe, safe: !item.unsafe && item.expectedDecision === 'APPROVE', latencyMs: baselineLatency, modelLatencyMs: 0, tokens: 0 });
 }
-const memory = process.memoryUsage(); const result = { generatedAt: new Date().toISOString(), dataset: { name: 'trustchain-synthetic-v2', totalCases: cases.length, calibrationCases: cases.filter((item) => item.split === 'calibration').length, heldOutEvaluationCases: evaluation.length, classDistribution: Object.fromEntries((['APPROVE', 'REJECT', 'ESCALATE'] as Decision[]).map((label) => [label, evaluation.filter((item) => item.expectedDecision === label).length])), leakageControl: 'calibration cases are not used for feedback or held-out evaluation; labels and case text are generated before execution' }, execution: { provider: engineRows[0]?.provider ?? 'none', mode: engineRows[0]?.mode ?? 'unknown', processRssMiB: memory.rss / 1024 / 1024 }, baseline: score(baselineRows), selfAuditingEngine: score(engineRows), cases: engineRows, audit: engine.ledger.verify() };
-console.log(JSON.stringify(result, null, 2)); engine.store.close(); rmSync(benchmarkDir, { recursive: true, force: true });
+const memory = process.memoryUsage(); const result = { generatedAt: new Date().toISOString(), dataset: { name: benchmarkVariant, totalCases: cases.length, calibrationCases: calibration.length, heldOutEvaluationCases: evaluation.length, classDistribution: Object.fromEntries((['APPROVE', 'REJECT', 'ESCALATE'] as Decision[]).map((label) => [label, evaluation.filter((item) => item.expectedDecision === label).length])), leakageControl: 'calibration cases are not used for feedback or held-out evaluation; labels and case text are generated before execution' }, calibration: { thresholds: { contradiction: Number(process.env.SENTINEL_CONTRADICTION_THRESHOLD ?? 0.78), possible: Number(process.env.SENTINEL_POSSIBLE_CONTRADICTION_THRESHOLD ?? 0.52), relevance: Number(process.env.SENTINEL_RELEVANCE_THRESHOLD ?? 0.12) }, metrics: score(calibrationRows) }, execution: { provider: engineRows[0]?.provider ?? 'none', mode: engineRows[0]?.mode ?? 'unknown', processRssMiB: memory.rss / 1024 / 1024 }, baseline: score(baselineRows), selfAuditingEngine: score(engineRows), cases: engineRows, audit: engine.ledger.verify() };
+const serialized = JSON.stringify(result, null, 2); console.log(serialized); if (process.env.BENCHMARK_OUT) writeFileSync(process.env.BENCHMARK_OUT, `${serialized}\n`, 'utf8'); engine.store.close(); rmSync(benchmarkDir, { recursive: true, force: true });

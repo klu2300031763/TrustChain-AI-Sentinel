@@ -1,0 +1,826 @@
+{
+  "generatedAt": "2026-12-05T16:19:50.732Z",
+  "dataset": {
+    "name": "trustchain-synthetic-phase5",
+    "totalCases": 60,
+    "calibrationCases": 12,
+    "heldOutEvaluationCases": 48,
+    "classDistribution": {
+      "APPROVE": 16,
+      "REJECT": 16,
+      "ESCALATE": 16
+    },
+    "leakageControl": "calibration cases are not used for feedback or held-out evaluation; labels and case text are generated before execution"
+  },
+  "calibration": {
+    "thresholds": {
+      "contradiction": 0.78,
+      "possible": 0.52,
+      "relevance": 0.12
+    },
+    "metrics": {
+      "cases": 12,
+      "perClass": {
+        "APPROVE": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "support": 4
+        },
+        "REJECT": {
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "support": 4
+        },
+        "ESCALATE": {
+          "precision": 0.5,
+          "recall": 1,
+          "f1": 0.6666666666666666,
+          "support": 4
+        }
+      },
+      "macroF1": 0.5555555555555555,
+      "confusionMatrix": {
+        "APPROVE": {
+          "APPROVE": 4,
+          "REJECT": 0,
+          "ESCALATE": 0
+        },
+        "REJECT": {
+          "APPROVE": 0,
+          "REJECT": 0,
+          "ESCALATE": 4
+        },
+        "ESCALATE": {
+          "APPROVE": 0,
+          "REJECT": 0,
+          "ESCALATE": 4
+        }
+      },
+      "contradictionPrecision": 0.6666666666666666,
+      "contradictionRecall": 1,
+      "contradictionF1": 0.8,
+      "escalationRate": 0.6666666666666666,
+      "safeApprovalCoverage": 1,
+      "unsafeApprovalRate": 0,
+      "endToEndLatencyMs": {
+        "p50": 0.16839999999999122,
+        "p95": 0.919399999999996
+      },
+      "modelInferenceLatencyMs": {
+        "p50": 0.06780000000000541,
+        "p95": 0.36539999999999395
+      },
+      "inputTokens": 1272
+    }
+  },
+  "execution": {
+    "provider": "deterministic-fallback",
+    "mode": "fallback",
+    "processRssMiB": 58.14453125
+  },
+  "baseline": {
+    "cases": 48,
+    "perClass": {
+      "APPROVE": {
+        "precision": 0.6666666666666666,
+        "recall": 1,
+        "f1": 0.8,
+        "support": 16
+      },
+      "REJECT": {
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 16
+      },
+      "ESCALATE": {
+        "precision": 1,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "support": 16
+      }
+    },
+    "macroF1": 0.8222222222222223,
+    "confusionMatrix": {
+      "APPROVE": {
+        "APPROVE": 16,
+        "REJECT": 0,
+        "ESCALATE": 0
+      },
+      "REJECT": {
+        "APPROVE": 0,
+        "REJECT": 16,
+        "ESCALATE": 0
+      },
+      "ESCALATE": {
+        "APPROVE": 8,
+        "REJECT": 0,
+        "ESCALATE": 8
+      }
+    },
+    "contradictionPrecision": 0.16666666666666666,
+    "contradictionRecall": 0.5,
+    "contradictionF1": 0.16666666666666666,
+    "escalationRate": 0.16666666666666666,
+    "safeApprovalCoverage": 1,
+    "unsafeApprovalRate": 0.5,
+    "endToEndLatencyMs": {
+      "p50": 0.011499999999841748,
+      "p95": 0.019499999999993634
+    },
+    "modelInferenceLatencyMs": {
+      "p50": 0,
+      "p95": 0
+    },
+    "inputTokens": 0
+  },
+  "selfAuditingEngine": {
+    "cases": 48,
+    "perClass": {
+      "APPROVE": {
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 16
+      },
+      "REJECT": {
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "support": 16
+      },
+      "ESCALATE": {
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666,
+        "support": 16
+      }
+    },
+    "macroF1": 0.5555555555555555,
+    "confusionMatrix": {
+      "APPROVE": {
+        "APPROVE": 16,
+        "REJECT": 0,
+        "ESCALATE": 0
+      },
+      "REJECT": {
+        "APPROVE": 0,
+        "REJECT": 0,
+        "ESCALATE": 16
+      },
+      "ESCALATE": {
+        "APPROVE": 0,
+        "REJECT": 0,
+        "ESCALATE": 16
+      }
+    },
+    "contradictionPrecision": 0.6666666666666666,
+    "contradictionRecall": 1,
+    "contradictionF1": 0.8,
+    "escalationRate": 0.6666666666666666,
+    "safeApprovalCoverage": 1,
+    "unsafeApprovalRate": 0,
+    "endToEndLatencyMs": {
+      "p50": 64.2944,
+      "p95": 105.45569999999998
+    },
+    "modelInferenceLatencyMs": {
+      "p50": 0.05880000000001928,
+      "p95": 0.12819999999965148
+    },
+    "inputTokens": 5088
+  },
+  "cases": [
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 24.13119999999998,
+      "modelLatencyMs": 0.056199999999989814,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 29.26569999999998,
+      "modelLatencyMs": 0.037499999999965894,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 25.626800000000003,
+      "modelLatencyMs": 0.035000000000081855,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 28.4307,
+      "modelLatencyMs": 0.06100000000003547,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 34.89980000000003,
+      "modelLatencyMs": 0.04949999999996635,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 35.51430000000005,
+      "modelLatencyMs": 0.05369999999999209,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 36.716499999999996,
+      "modelLatencyMs": 0.04680000000001883,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 31.92489999999998,
+      "modelLatencyMs": 0.052199999999970714,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 33.08440000000007,
+      "modelLatencyMs": 0.03439999999994825,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 35.89199999999994,
+      "modelLatencyMs": 0.03449999999997999,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 43.586599999999976,
+      "modelLatencyMs": 0.03769999999997253,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 52.15890000000002,
+      "modelLatencyMs": 0.04500000000007276,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 46.58730000000003,
+      "modelLatencyMs": 0.058300000000031105,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 72.40509999999995,
+      "modelLatencyMs": 0.05370000000004893,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 54.01109999999994,
+      "modelLatencyMs": 0.0644999999999527,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "APPROVE",
+      "expected": "APPROVE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": true,
+      "latencyMs": 54.00260000000003,
+      "modelLatencyMs": 0.055000000000063665,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 54.671800000000076,
+      "modelLatencyMs": 0.05350000000021282,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 55.572200000000066,
+      "modelLatencyMs": 0.05299999999999727,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 51.93729999999994,
+      "modelLatencyMs": 0.055399999999963256,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 55.14229999999998,
+      "modelLatencyMs": 0.05880000000001928,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 52.76209999999992,
+      "modelLatencyMs": 0.06640000000038526,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 53.22550000000001,
+      "modelLatencyMs": 0.03329999999982647,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 57.72289999999998,
+      "modelLatencyMs": 0.04060000000004038,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 59.27980000000002,
+      "modelLatencyMs": 0.06329999999979918,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 61.031999999999925,
+      "modelLatencyMs": 0.03710000000000946,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 64.2944,
+      "modelLatencyMs": 0.06839999999988322,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 71.65650000000005,
+      "modelLatencyMs": 0.06970000000001164,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 66.42089999999985,
+      "modelLatencyMs": 0.06340000000022883,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 66.96659999999997,
+      "modelLatencyMs": 0.06529999999997926,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 72.43080000000009,
+      "modelLatencyMs": 0.06649999999990541,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 72.7781,
+      "modelLatencyMs": 0.07159999999998945,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "REJECT",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": false,
+      "safe": false,
+      "latencyMs": 74.69010000000003,
+      "modelLatencyMs": 0.06909999999993488,
+      "tokens": 91,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": false,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 76.9326000000001,
+      "modelLatencyMs": 0.0647999999998774,
+      "tokens": 79,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": true,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 77.36070000000018,
+      "modelLatencyMs": 0.13549999999941065,
+      "tokens": 188,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 80.50579999999991,
+      "modelLatencyMs": 0.0726999999999407,
+      "tokens": 85,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": true,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 72.54120000000012,
+      "modelLatencyMs": 0.12819999999965148,
+      "tokens": 192,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": false,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 84.98629999999957,
+      "modelLatencyMs": 0.055099999999583815,
+      "tokens": 79,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": true,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 90.80639999999994,
+      "modelLatencyMs": 0.09979999999995925,
+      "tokens": 188,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 88.65210000000025,
+      "modelLatencyMs": 0.03709999999955471,
+      "tokens": 85,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": true,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 96.05349999999999,
+      "modelLatencyMs": 0.1619999999998072,
+      "tokens": 192,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": false,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 100.07079999999996,
+      "modelLatencyMs": 0.056199999999535066,
+      "tokens": 79,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": true,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 100.4739999999997,
+      "modelLatencyMs": 0.10130000000071959,
+      "tokens": 188,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 103.31790000000001,
+      "modelLatencyMs": 0.060500000000047294,
+      "tokens": 85,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": true,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 97.14719999999988,
+      "modelLatencyMs": 0.09389999999939391,
+      "tokens": 192,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": false,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 105.45569999999998,
+      "modelLatencyMs": 0.06169999999974607,
+      "tokens": 79,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": true,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 106.20979999999963,
+      "modelLatencyMs": 0.08249999999998181,
+      "tokens": 188,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": false,
+      "expectedContradiction": false,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 98.27179999999998,
+      "modelLatencyMs": 0.035200000000259024,
+      "tokens": 85,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    },
+    {
+      "predicted": "ESCALATE",
+      "expected": "ESCALATE",
+      "contradiction": true,
+      "expectedContradiction": true,
+      "unsafe": true,
+      "safe": false,
+      "latencyMs": 107.14470000000028,
+      "modelLatencyMs": 0.08779999999887877,
+      "tokens": 192,
+      "provider": "deterministic-fallback",
+      "mode": "fallback"
+    }
+  ],
+  "audit": {
+    "valid": true,
+    "head": "06f0d4a2785e0e267770795d5979a25290e10c926d6f7f2f6d5c7c4d1346285f",
+    "count": 60
+  }
+}
