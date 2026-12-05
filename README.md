@@ -44,6 +44,8 @@ Set `$env:SENTINEL_DISABLE_MODEL='1'` only to explicitly exercise deterministic 
 
 Follow [`docs/DEMO_SCRIPT.md`](./docs/DEMO_SCRIPT.md) for the repeatable five-minute narration.
 
+Release evidence includes the actual [command-center screenshot](./submission-assets/screenshots/scenario-a-command-center.png), [diagnostics screenshot](./submission-assets/screenshots/scenario-a-diagnostics.png), [architecture diagram](./submission-assets/diagrams/architecture.svg), and [AI verification pipeline](./submission-assets/diagrams/ai-verification-pipeline.svg).
+
 ## Measurement
 
 The fresh Phase 5 model-backed benchmark contains 12 calibration and 48 held-out cases, balanced 16/16/16. Held-out macro F1 was `1.000`; contradiction precision/recall/F1 were `0.500/1.000/0.667`; safe approval coverage was `100%`; unsafe approval rate was `0%`; model latency p50/p95 was `19.835/43.566 ms`; end-to-end latency p50/p95 was `77.437/130.827 ms`; RSS was `258.621 MiB`. These are synthetic-template measurements, not production generalization claims.
